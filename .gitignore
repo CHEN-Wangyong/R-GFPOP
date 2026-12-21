@@ -1,0 +1,11 @@
+/outputs/
+/data/
+/private/
+.venv/
+__pycache__/
+*.py[cod]
+*.so
+*.o
+.Rhistory
+.RData
+.DS_Store

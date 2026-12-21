@@ -1,0 +1,23 @@
+\documentclass[tikz,border=1bp]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp,font=\fontsize{8}{9}\selectfont,line width=.48bp]
+\definecolor{dashred}{rgb}{.87451,.32549,.41961}
+\foreach \off in {0,142}{
+\begin{scope}[shift={(\off,0)}]
+\draw (22,18) rectangle (136,118);
+\foreach \x in {-2,0,2,4,6}{\draw ({79+13*\x-26},18)--++(0,-2)node[below,inner sep=1pt]{$\x$};}
+\foreach \y in {0,5,10,15}{\draw (22,{22+5.75*\y})--++(-2,0)node[left,inner sep=1pt]{$\y$};}
+\node at (79,3){$\theta$};\node[rotate=90] at (3,68){Cost};
+\draw[domain=-4:4,samples=161]plot({79+13*\x},{22+5.75*\x*\x});
+\ifnum\off=0
+\draw[dashred,dash pattern=on 5bp off 3bp,line width=.8bp,domain=-4:0,samples=81]plot({79+13*\x},{22+5.75*\x*\x})--(131,22);
+\else
+\draw[dashred,dash pattern=on 5bp off 3bp,line width=.8bp,domain=0:4,samples=81](27,22)--plot({79+13*\x},{22+5.75*\x*\x});
+\fi
+\end{scope}}
+\draw(64,126)--(78,126)node[right]{Original cost};
+\draw[dashred,dash pattern=on 5bp off 3bp,line width=.8bp](141,126)--(155,126)node[right,black]{Constrained cost};
+\end{tikzpicture}
+\end{document}

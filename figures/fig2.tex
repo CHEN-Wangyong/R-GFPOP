@@ -1,0 +1,23 @@
+\documentclass[tikz,border=2bp]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp,font=\fontsize{7.8}{9}\selectfont,vertex/.style={draw,circle,minimum size=35bp,inner sep=.2bp},edge/.style={->,>=stealth,line width=.45bp},tag/.style={fill=white,inner sep=.6bp}]
+\definecolor{sky}{RGB}{185,234,235}
+\foreach \x/\t in {0/1,69/2,138/{i-1},207/i,276/{n-1},345/n}{
+\node[vertex](b\x) at (\x,0){$\mathrm{Cost}_{0,\t}$};}
+\foreach \x/\t in {69/2,138/{i-1},207/i,276/{n-1}}{
+\node[vertex,fill=sky](p\x) at (\x,73){$\mathrm{Cost}_{1,\t}$};}
+\foreach \x/\y in {69/138,207/276}{
+\foreach \u in {b,p}{\foreach \v in {b,p}{\draw[thin,densely dashed,gray] (\u\x)--(\v\y);}}}
+\foreach \x/\y/\t in {0/69/1,138/207/{i-1},276/345/{n-1}}{
+\draw[edge](b\x)--node[above,font=\fontsize{7}{8}\selectfont,inner sep=1pt]{$\mathrm{Cost}_{0,\t}$}(b\y);}
+\draw[edge](b0)--node[tag,pos=.54,xshift=-10bp]{$\mathrm{Cost}^{\leq}_{0,1}+\beta$}(p69);
+\draw[edge](p138)--node[above,font=\fontsize{7}{8}\selectfont,inner sep=1pt]{$\mathrm{Cost}_{1,i-1}$}(p207);
+\draw[edge](b138)--(p207);
+\draw[edge](p138)--(b207);
+\node[tag] at (198,48){$\mathrm{Cost}^{\leq}_{0,i-1}+\beta$};
+\node[tag] at (198,25){$\mathrm{Cost}^{\geq}_{1,i-1}$};
+\draw[edge](p276)--node[tag,pos=.52,xshift=13bp]{$\mathrm{Cost}^{\geq}_{1,n-1}$}(b345);
+\end{tikzpicture}
+\end{document}
