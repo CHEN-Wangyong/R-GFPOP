@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering\fontsize{8.5pt}{10pt}\selectfont\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Sensitivity of boundary detection and peak interval recovery to the penalty parameter in~R-GFPOP(3)}\label{tab:counts}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Errors & $\beta/B$ & TPR & FDR & $\Delta_B F_1$ (MCSE) & $\Delta_B J$ (MCSE)\\\midrule
+Gaussian & 0.5 & 0.9321 & 0.3627 & $-0.1546$ (0.0013) & $-0.0921$ (0.0010)\\
+ & 1.0 & 0.9163 & 0.1074 & --- & ---\\
+ & 1.5 & 0.8998 & 0.0851 & $+0.0029$ (0.0007) & $-0.0059$ (0.0007)\\
+ & 2.0 & 0.8248 & 0.0828 & $-0.0455$ (0.0018) & $-0.0696$ (0.0020)\\
+\addlinespace
+Student's $t_5$ & 0.5 & 0.9567 & 0.4397 & $-0.2004$ (0.0013) & $-0.1182$ (0.0010)\\
+ & 1.0 & 0.9317 & 0.1258 & --- & ---\\
+ & 1.5 & 0.9239 & 0.0749 & $+0.0240$ (0.0006) & $+0.0114$ (0.0006)\\
+ & 2.0 & 0.8937 & 0.0703 & $+0.0078$ (0.0012) & $-0.0140$ (0.0013)\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Results are based on 5,000 replications of the baseline signal with seven peaks. Boundary detection measures use $Z=1$. For $M\in\{F_1,J\}$, $\Delta_B M$ is the average of $M_r(\beta)-M_r(B)$ over replications, with $B=2\widehat\sigma^2\log n$ and $H=3\widehat\sigma$. Parentheses indicate paired MCSEs.\end{minipage}
+\end{table}

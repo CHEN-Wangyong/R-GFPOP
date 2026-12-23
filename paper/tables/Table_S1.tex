@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering\fontsize{8.5pt}{10pt}\selectfont\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Boundary recovery across penalty settings, noise scales and signal designs}\label{tab:tuning}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Gaussian}&\multicolumn{3}{c}{Standardized Student's $t_5$}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Setting & G & R & $\Delta F_1$ (MCSE) & G & R & $\Delta F_1$ (MCSE)\\\midrule
+\addlinespace[2pt]\multicolumn{7}{l}{\emph{A. Estimated scale, baseline signal}}\\
+$0.5B$ & 0.7482 & 0.7487 & $+0.0006$ (0.0001) & 0.6919 & 0.6998 & $+0.0078$ (0.0003)\\
+$B$ & 0.9014 & 0.9033 & $+0.0019$ (0.0003) & 0.8603 & 0.9002 & $+0.0399$ (0.0008)\\
+$1.5B$ & 0.9093 & 0.9062 & $-0.0031$ (0.0003) & 0.8982 & 0.9241 & $+0.0259$ (0.0008)\\
+$2B$ & 0.8668 & 0.8578 & $-0.0090$ (0.0006) & 0.8976 & 0.9080 & $+0.0104$ (0.0009)\\
+\addlinespace[2pt]\multicolumn{7}{l}{\emph{B. Known scale, reference penalty}}\\
+Baseline & 0.8913 & 0.8953 & $+0.0040$ (0.0003) & 0.8689 & 0.9062 & $+0.0373$ (0.0008)\\
+MA(1) & 0.8136 & 0.8146 & $+0.0010$ (0.0002) & 0.8158 & 0.8282 & $+0.0124$ (0.0005)\\
+Joint & 0.7750 & 0.7757 & $+0.0006$ (0.0002) & 0.7737 & 0.7842 & $+0.0105$ (0.0005)\\
+\addlinespace[2pt]\multicolumn{7}{l}{\emph{C. Estimated scale, additional designs at the reference penalty}}\\
+Unequal heights & 0.8511 & 0.8533 & $+0.0022$ (0.0003) & 0.8188 & 0.8573 & $+0.0385$ (0.0008)\\
+Unequal widths & 0.9003 & 0.9021 & $+0.0018$ (0.0003) & 0.8605 & 0.9004 & $+0.0400$ (0.0008)\\
+Two peaks & 0.7970 & 0.8114 & $+0.0144$ (0.0008) & 0.6160 & 0.7520 & $+0.1360$ (0.0021)\\
+Isolated spikes & 0.7185 & 0.8701 & $+0.1517$ (0.0011) & 0.7031 & 0.8717 & $+0.1686$ (0.0011)\\
+MA(1) & 0.7572 & 0.7622 & $+0.0050$ (0.0003) & 0.7264 & 0.7537 & $+0.0273$ (0.0006)\\
+Joint & 0.7214 & 0.7263 & $+0.0049$ (0.0003) & 0.6924 & 0.7186 & $+0.0262$ (0.0006)\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize G and R denote GFPOP and R-GFPOP(3), respectively. Entries are mean $F_1$-scores at $Z=1$ over 5,000 paired replications. Panels A and C use the estimated scale $\widehat\sigma$. Panel B uses $\sigma=0.4$, with $\beta=B(\sigma)$ for both methods and $H=3\sigma$ for R-GFPOP(3). Differences are calculated as R-GFPOP(3) minus GFPOP. Parentheses indicate paired MCSEs.\end{minipage}
+\end{table}

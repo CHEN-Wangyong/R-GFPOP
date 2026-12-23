@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\centering\fontsize{9pt}{10pt}\selectfont\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Peak-count shortfall and boundary recovery under prespecified peak limits}\label{tab:target}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+&&&\multicolumn{3}{c}{Shortfall $K^*-\widehat K$}&\\
+\cmidrule(lr){4-6}
+Errors & Method & $K^*$ & 0 & 1 & $\geq2$ & Mean $F_1$-score\\\midrule
+Gaussian & GFPOP & 6 & 3824 & 779 & 397 & 0.8130\\
+ & R-GFPOP(3) & 6 & 3973 & 693 & 334 & 0.8166\\
+ & GFPOP & 7 & 4997 & 3 & 0 & 0.9184\\
+ & R-GFPOP(2) & 7 & 4986 & 14 & 0 & 0.8843\\
+ & R-GFPOP(3) & 7 & 4997 & 3 & 0 & 0.9151\\
+ & GFPOP & 8 & 4820 & 180 & 0 & 0.8622\\
+ & R-GFPOP(3) & 8 & 4829 & 171 & 0 & 0.8611\\
+\addlinespace
+$t_5$ & GFPOP & 6 & 3663 & 864 & 473 & 0.8038\\
+ & R-GFPOP(3) & 6 & 3871 & 757 & 372 & 0.8277\\
+ & GFPOP & 7 & 4858 & 111 & 31 & 0.9097\\
+ & R-GFPOP(2) & 7 & 4992 & 8 & 0 & 0.9137\\
+ & R-GFPOP(3) & 7 & 4994 & 5 & 1 & 0.9275\\
+ & GFPOP & 8 & 4678 & 320 & 2 & 0.8710\\
+ & R-GFPOP(3) & 8 & 4809 & 191 & 0 & 0.8750\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize The three shortfall columns give the numbers of replications in each category out of 5,000. The true signal contains $K_0=7$ peaks. The mean $F_1$-score is evaluated against the 14 true boundaries at $Z=1$. R-GFPOP(2) and R-GFPOP(3) use $H=2\widehat\sigma$ and $H=3\widehat\sigma$, respectively.\end{minipage}
+\end{table}

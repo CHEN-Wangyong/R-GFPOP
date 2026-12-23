@@ -1,0 +1,31 @@
+\begin{table}[!tbp]
+\centering\fontsize{8.5}{10.1}\selectfont\setlength{\tabcolsep}{1.5pt}
+\caption{Boundary recovery and peak interval overlap under different signal configurations and noise scales}\label{tab:design}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Mean $F_1$-score}&\multicolumn{2}{c}{Mean $J$}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Innovations & Design & GFPOP & R-GFPOP(3) & GFPOP & R-GFPOP(3)\\\midrule
+\addlinespace[2pt]\multicolumn{6}{l}{\emph{A. Estimated noise scale}}\\
+Gaussian & Baseline & 0.9014 & 0.9033 & 0.9134 & 0.9139\\
+ & Unequal heights & 0.8511 & 0.8533 & 0.8589 & 0.8591\\
+ & Unequal widths & 0.9003 & 0.9021 & 0.9122 & 0.9127\\
+ & Two peaks & 0.7970 & 0.8114 & 0.8591 & 0.8659\\
+ & Isolated spikes & 0.7185 & 0.8701 & 0.7975 & 0.8874\\
+ & MA(1) & 0.7572 & 0.7622 & 0.8224 & 0.8256\\
+\addlinespace[2pt]
+Student's $t_5$ & Baseline & 0.8603 & 0.9002 & 0.8986 & 0.9181\\
+ & Unequal heights & 0.8188 & 0.8573 & 0.8579 & 0.8754\\
+ & Unequal widths & 0.8605 & 0.9004 & 0.8968 & 0.9172\\
+ & Two peaks & 0.6160 & 0.7520 & 0.7439 & 0.8434\\
+ & Isolated spikes & 0.7031 & 0.8717 & 0.7948 & 0.8949\\
+ & MA(1) & 0.7264 & 0.7537 & 0.8053 & 0.8243\\
+\addlinespace[2pt]\multicolumn{6}{l}{\emph{B. Known noise scale $\sigma=0.4$}}\\
+Gaussian & Baseline & 0.8913 & 0.8953 & 0.9083 & 0.9094\\
+ & MA(1) & 0.8136 & 0.8146 & 0.8619 & 0.8625\\
+\addlinespace[2pt]
+Student's $t_5$ & Baseline & 0.8689 & 0.9062 & 0.9036 & 0.9217\\
+ & MA(1) & 0.8158 & 0.8282 & 0.8675 & 0.8753\\
+\bottomrule\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Entries are means over 5,000 replications with $Z=1$, $\beta=2s^2\log n$ and $H=3s$ for R-GFPOP(3). Panels A and B use $s=\widehat\sigma$ and $s=\sigma$, respectively.\end{minipage}
+\end{table}

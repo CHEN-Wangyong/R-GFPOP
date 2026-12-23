@@ -1,36 +1,78 @@
 # R-GFPOP
 
-**Robust Changepoint Detection for Traffic Travel-Time Analysis Using Generalized Functional Pruning**  
+**Robust Changepoint Detection for Traffic Travel-Time Analysis Using Generalized Functional Pruning**
+
 Wangyong Chen, Mingju Shang and Yao Hu
 
-R-GFPOP fits alternating background and peak segments using a bounded biweight loss. The repository includes the C++ solver, Python penalty search, Monte Carlo simulations and a synthetic travel-time example. Observed traffic records are restricted.
+This repository contains the implementation and simulation code accompanying the paper.
 
-## Quick start
+Robust generalized functional pruning optimal partitioning (R-GFPOP) detects successive peaks in a time series under up–down constraints. It accommodates outliers and missing observations. The robust search algorithm (RSA) allows the user to specify an upper bound on the number of peaks.
 
-Tested on Linux with Python 3.12 and GCC 14.2 (C++17).
+The repository includes the simulation experiments reported in Section 4 and Section S1 of the supplementary material, synthetic examples and numerical checks of the implementation.
 
-```sh
+## Installation
+
+The code was tested on Linux with Python 3.12 and GCC 14.2. A C++17 compiler is required.
+
+From the repository root, create a virtual environment and install the Python dependencies.
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+```
+
+The `replay`, `full` and `figures` commands require pdfLaTeX with PGF/TikZ, `standalone`, `lmodern`, `amsmath`, `geometry` and `hyperref`.
+
+The independent comparison with `gfpop` requires R, Rcpp and `gfpop` 1.1.2. The reference computation used R 4.5.0 and Rcpp 1.0.14.
+
+## Example
+
+```bash
 python reproduce.py quick
 ```
 
-Open `outputs/quick/synthetic_fits.pdf` to compare a fixed penalty with a three-peak target. The example generates its own data.
+The [example](examples/example.py) illustrates peak detection with a fixed penalty, a prespecified upper bound on the number of peaks and missing observations.
 
-## Reproduction
+## Reproducing the results
 
-Run commands from the repository root. Results are written to `outputs/<task>/`.
+To reconstruct the simulation results from the archived Monte Carlo records, run
 
-| Command | Result |
+```bash
+python reproduce.py replay
+```
+
+To repeat all simulation experiments with the original random seeds, run
+
+```bash
+python reproduce.py full
+```
+
+Both commands reproduce Tables 1–4 and S1–S5 and check the numerical results against the values reported in the paper. The complete simulation study comprises 127 settings with 5,000 replications each.
+
+| Command | Description |
 | --- | --- |
-| `python reproduce.py test` | Exhaustive checks on 928 short-series configurations, with and without gaps |
-| `python reproduce.py replay` | Eight simulation tables and two plots from archived paths, with four seeds recomputed per noise distribution |
-| `python reproduce.py full` | All 5,000 replications per setting, followed by the same summaries and checks |
-| `python reproduce.py figures` | Figures 1–7 using the reference summary and pdfLaTeX (standalone, PGF/TikZ, Latin Modern) |
-| `python reproduce.py calls` | Minimum, mean and maximum solver calls for squared loss and caps of two and three scale units, respectively |
-| `python reproduce.py gfpop` | Comparison with the R implementation (requires Rscript and gfpop 1.1.2) |
+| `python reproduce.py figures` | Generate Figures 1–2, S1–S3 and S5–S7. |
+| `python reproduce.py test` | Compare the implementation with exhaustive solutions for short series. |
+| `python reproduce.py calls` | Calculate the number of penalized fits required by RSA. |
+| `python reproduce.py gfpop` | Compare R-GFPOP with an equivalent configuration of the R package `gfpop` on 10,000 simulated series. |
 
-Allow 250 MiB per simulation task. Set `RGFPOP_WORKERS` to change the default of four worker processes for `full` and `calls`.
+Each task runs in a separate directory under `outputs/`. The simulation scripts use four worker processes by default. See [METHODS.md](METHODS.md) for the experimental settings, performance measures and output files.
 
-[Simulation settings and output definitions](METHODS.md) · [BibTeX](citation.bib)
+To verify the integrity of the distributed files, run
+
+```bash
+sha256sum -c SHA256SUMS
+```
+
+## Data availability
+
+All simulation data are included in this repository. The travel-time data used in Section 5 are subject to a confidentiality agreement and are not publicly available.
+
+## Citation
+
+If you use this code in your research, please cite the accompanying paper.
+
+Chen, W., Shang, M., and Hu, Y. *Robust Changepoint Detection for Traffic Travel-Time Analysis Using Generalized Functional Pruning.*
+
+A [BibTeX entry](citation.bib) is available.

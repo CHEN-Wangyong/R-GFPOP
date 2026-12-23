@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering\fontsize{9pt}{10pt}\selectfont\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Probability of detecting at least one spurious peak on a constant signal}\label{tab:null}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Gaussian}&\multicolumn{2}{c}{Standardized Student's $t_5$}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Scale $s$ & $\beta/B(s)$ & GFPOP & R-GFPOP(3) & GFPOP & R-GFPOP(3)\\\midrule
+$\widehat\sigma$ & 0.5 & 0.9968 & 0.9968 & 1.0000 & 1.0000\\
+ & 1.0 & 0.5896 & 0.5486 & 0.9290 & 0.7438\\
+ & 1.5 & 0.1546 & 0.1184 & 0.6526 & 0.1726\\
+ & 2.0 & 0.0326 & 0.0186 & 0.3896 & 0.0298\\
+\addlinespace
+$\sigma$ & 0.5 & 1.0000 & 1.0000 & 0.9996 & 0.9996\\
+ & 1.0 & 0.5992 & 0.5544 & 0.8026 & 0.5146\\
+ & 1.5 & 0.0958 & 0.0778 & 0.4298 & 0.0586\\
+ & 2.0 & 0.0128 & 0.0090 & 0.2314 & 0.0074\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Entries are proportions over 5,000 replications. The reference penalty is $B(s)=2s^2\log n$, where $s=\widehat\sigma$ or $s=\sigma=0.4$. R-GFPOP(3) uses $H=3s$. The MCSE of each proportion is at most 0.0071.\end{minipage}
+\end{table}

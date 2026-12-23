@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.13}
+\caption{{Effect of up--down constraints on boundary recovery under reference and matched penalties}}\label{tab:match}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+\multicolumn{2}{c}{Penalty}&&\multicolumn{2}{c}{Gaussian}&\multicolumn{2}{c}{Student's $t_5$}\\
+\cmidrule(lr){1-2}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+$\beta$ & $\beta_{\mathrm{cp}}$ & Loss & $\Delta F_1$ & MCSE & $\Delta F_1$ & MCSE\\\midrule
+$B$ & $B$ & Squared & $+0.0392$ & 0.0019 & $-0.0288$ & 0.0011\\
+$B$ & $B$ & Bounded & $+0.0492$ & 0.0019 & $-0.0054$ & 0.0011\\
+\addlinespace
+$B$ & $B/2$ & Squared & $+0.0246$ & 0.0006 & $+0.0273$ & 0.0008\\
+$B$ & $B/2$ & Bounded & $+0.0240$ & 0.0006 & $+0.0345$ & 0.0007\\
+\addlinespace
+$2B$ & $B$ & Squared & $+0.0046$ & 0.0005 & $+0.0085$ & 0.0005\\
+$2B$ & $B$ & Bounded & $+0.0037$ & 0.0005 & $+0.0025$ & 0.0003\\
+\bottomrule\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize $\Delta F_1$ denotes the mean $F_1$-score difference between constrained and unconstrained segmentation at $Z=1$ for each loss. MCSEs are based on 5,000 paired replications.\end{minipage}
+\end{table}

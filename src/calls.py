@@ -32,3 +32,4 @@ if __name__ == "__main__":
             )
         )
         print(a.min(0), a.mean(0), a.max(0))
+        np.testing.assert_array_equal(a.mean(0).round(2), [4.65, 4.75, 4.58])

@@ -5,7 +5,6 @@ from core import solve, target
 import sys
 
 N = 150
-TRUE_CP = np.arange(10, 150, 10, dtype=int)  # segment-end convention in returned paths
 MU = np.repeat(np.array([0, 1] * 7 + [0], float), 10)
 SIGMA = 0.4
 MAD_CONST = 1.482602218505602

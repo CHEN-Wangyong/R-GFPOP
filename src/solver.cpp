@@ -139,17 +139,6 @@ extern "C" double solve(int n, double *y, double beta, double h, int *state,
       F z = prefix(A[1 - j][i - 1], j == 0, j ? beta : 0);
       A[j][i] = plusloss(lower(A[j][i - 1], z), y[i], h);
     }
-  if (fixed == nullptr && state == nullptr) {
-    for (int i = 1; i < n; i++) {
-      double x = mini(A[1][i], l, r).second;
-      int t = i;
-      while (t > 0 && mini(A[0][t - 1], l, x).first + beta + 1e-10 >=
-                          mini(A[1][t - 1], x, x).first)
-        --t;
-      mu[i] = t;
-    }
-    return 0;
-  }
   auto [cost, x] = mini(A[0][n - 1], l, r);
   int s = 0;
   for (int i = n - 1; i >= 0; i--) {

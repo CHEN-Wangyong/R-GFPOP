@@ -1,0 +1,21 @@
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.13}
+\caption{{Sensitivity of peak recovery and spurious peak detection to the penalty parameter in R-GFPOP(3)}}\label{tab:penalty}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+&&\multicolumn{5}{c}{Seven true peaks}&Constant signal\\
+\cmidrule(lr){3-7}\cmidrule(l){8-8}
+Errors & $\beta/B$ & $\widehat K<7$ & $\widehat K=7$ & $\widehat K>7$ & $F_1$-score & $J$ & $\widehat K>0$\\\midrule
+Gaussian & 0.5 & 0.0000 & 0.0522 & 0.9478 & 0.7487 & 0.8218 & 0.9968\\
+ & 1.0 & 0.0076 & 0.8104 & 0.1820 & 0.9033 & 0.9139 & 0.5486\\
+ & 1.5 & 0.1058 & 0.8810 & 0.0132 & 0.9062 & 0.9079 & 0.1184\\
+ & 2.0 & 0.3850 & 0.6142 & 0.0008 & 0.8578 & 0.8443 & 0.0186\\
+\addlinespace
+Student's $t_5$ & 0.5 & 0.0000 & 0.0078 & 0.9922 & 0.6998 & 0.8000 & 1.0000\\
+ & 1.0 & 0.0022 & 0.6006 & 0.3972 & 0.9002 & 0.9181 & 0.7438\\
+ & 1.5 & 0.0336 & 0.9360 & 0.0304 & 0.9241 & 0.9296 & 0.1726\\
+ & 2.0 & 0.1838 & 0.8138 & 0.0024 & 0.9080 & 0.9042 & 0.0298\\
+\bottomrule\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize The reference penalty is $B=2\widehat\sigma^2\log n$, with $H=3\widehat\sigma$. Peak count entries are proportions over 5,000 replications. The $F_1$-score uses $Z=1$. The last column refers to the constant signal.\end{minipage}
+\end{table}

@@ -1,0 +1,24 @@
+\begin{table}[!htbp]
+\centering\fontsize{8.5}{10.5}\selectfont\setlength{\tabcolsep}{1.5pt}
+\caption{{Effect of the prespecified peak limit on peak count, boundary recovery and interval overlap}}\label{tab:limit}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Errors & Method & $K^*$ & Attainment & Shortfall $\geq2$ & CRN & $F_1$-score & $J$\\\midrule
+Gaussian & GFPOP & 6 & 0.7648 & 0.0794 & 0.0000 & 0.8130 & 0.7666\\
+ &  & 7 & 0.9994 & 0.0000 & 0.9994 & 0.9184 & 0.9237\\
+ &  & 8 & 0.9640 & 0.0000 & 0.0360 & 0.8622 & 0.8930\\
+\addlinespace[3pt]
+ & R-GFPOP(3) & 6 & 0.7946 & 0.0668 & 0.0000 & 0.8166 & 0.7721\\
+ &  & 7 & 0.9994 & 0.0000 & 0.9994 & 0.9151 & 0.9219\\
+ &  & 8 & 0.9658 & 0.0000 & 0.0342 & 0.8611 & 0.8923\\
+\addlinespace[3pt]
+Student's $t_5$ & GFPOP & 6 & 0.7326 & 0.0946 & 0.0000 & 0.8038 & 0.7570\\
+ &  & 7 & 0.9716 & 0.0062 & 0.9716 & 0.9097 & 0.9142\\
+ &  & 8 & 0.9356 & 0.0004 & 0.0640 & 0.8710 & 0.9045\\
+\addlinespace[3pt]
+ & R-GFPOP(3) & 6 & 0.7742 & 0.0744 & 0.0000 & 0.8277 & 0.7783\\
+ &  & 7 & 0.9988 & 0.0002 & 0.9988 & 0.9275 & 0.9341\\
+ &  & 8 & 0.9618 & 0.0000 & 0.0382 & 0.8750 & 0.9081\\
+\bottomrule\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Attainment, shortfall of at least two peaks and CRN denote the proportions of replications with $\widehat K=K^*$, $K^*-\widehat K\geq2$ and $\widehat K=K_0$, respectively. Here $K_0=7$. Means are based on 5,000 replications with $Z=1$ for boundary matching.\end{minipage}
+\end{table}

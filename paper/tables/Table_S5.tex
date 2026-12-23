@@ -1,0 +1,33 @@
+\begin{table}[!htbp]
+\centering\fontsize{8.5pt}{10pt}\selectfont\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Comparison of peak interval recovery between GFPOP and R-GFPOP(3)}\label{tab:overlap}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Gaussian}&\multicolumn{3}{c}{Standardized Student's $t_5$}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Setting & G & R & $\Delta J$ (MCSE) & G & R & $\Delta J$ (MCSE)\\\midrule
+\addlinespace[2pt]\multicolumn{7}{l}{\emph{A. Reference penalty $B$}}\\
+Baseline & 0.9134 & 0.9139 & $+0.0005$ (0.0002) & 0.8986 & 0.9181 & $+0.0196$ (0.0005)\\
+Unequal heights & 0.8589 & 0.8591 & $+0.0002$ (0.0002) & 0.8579 & 0.8754 & $+0.0174$ (0.0005)\\
+Unequal widths & 0.9122 & 0.9127 & $+0.0005$ (0.0002) & 0.8968 & 0.9172 & $+0.0204$ (0.0005)\\
+Two peaks & 0.8591 & 0.8659 & $+0.0068$ (0.0007) & 0.7439 & 0.8434 & $+0.0995$ (0.0022)\\
+Isolated spikes & 0.7975 & 0.8874 & $+0.0899$ (0.0009) & 0.7948 & 0.8949 & $+0.1000$ (0.0009)\\
+MA(1) & 0.8224 & 0.8256 & $+0.0032$ (0.0002) & 0.8053 & 0.8243 & $+0.0190$ (0.0005)\\
+Joint & 0.7864 & 0.7894 & $+0.0030$ (0.0002) & 0.7712 & 0.7889 & $+0.0177$ (0.0005)\\
+\addlinespace[2pt]\multicolumn{7}{l}{\emph{B. Alternative penalties for the baseline signal}}\\
+$0.5B$ & 0.8213 & 0.8218 & $+0.0004$ (0.0001) & 0.7935 & 0.8000 & $+0.0065$ (0.0003)\\
+$1.5B$ & 0.9108 & 0.9079 & $-0.0028$ (0.0003) & 0.9165 & 0.9296 & $+0.0130$ (0.0005)\\
+$2B$ & 0.8549 & 0.8443 & $-0.0106$ (0.0007) & 0.9027 & 0.9042 & $+0.0014$ (0.0007)\\
+\addlinespace[2pt]\multicolumn{7}{l}{\emph{C. Known noise scale $\sigma=0.4$}}\\
+Baseline & 0.9083 & 0.9094 & $+0.0011$ (0.0002) & 0.9036 & 0.9217 & $+0.0181$ (0.0005)\\
+MA(1) & 0.8619 & 0.8625 & $+0.0006$ (0.0001) & 0.8675 & 0.8753 & $+0.0079$ (0.0003)\\
+Joint & 0.8219 & 0.8220 & $+0.0001$ (0.0001) & 0.8243 & 0.8309 & $+0.0066$ (0.0003)\\
+\addlinespace[2pt]\multicolumn{7}{l}{\emph{D. Prespecified peak limits with $K_0=7$}}\\
+$K^*=6$ & 0.7666 & 0.7721 & $+0.0055$ (0.0012) & 0.7570 & 0.7783 & $+0.0213$ (0.0017)\\
+$K^*=7$ & 0.9237 & 0.9219 & $-0.0018$ (0.0002) & 0.9142 & 0.9341 & $+0.0198$ (0.0009)\\
+$K^*=8$ & 0.8930 & 0.8923 & $-0.0007$ (0.0001) & 0.9045 & 0.9081 & $+0.0037$ (0.0005)\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize G and R denote GFPOP and R-GFPOP(3), respectively. Entries are mean Jaccard indices over 5,000 paired replications. Differences $\Delta J$ are calculated as R-GFPOP(3) minus GFPOP. Parentheses indicate paired MCSEs. Panels A, B and D use the estimated scale $\widehat\sigma$. Panel C uses the known scale $\sigma=0.4$, with $\beta=B(\sigma)$ for both methods and $H=3\sigma$ for R-GFPOP(3). Panel D compares the two methods under the same peak limit $K^*$.\end{minipage}
+\end{table}

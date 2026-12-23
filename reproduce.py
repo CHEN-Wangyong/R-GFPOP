@@ -44,20 +44,23 @@ run(
     "-o",
     "solver.so",
 )
+def plot():
+    for script in ("simulation", "target_plot", "examples"):
+        py(f"figures/{script}.py")
+
 if task == "figures":
-    for name in ("fig1.tex", "fig2.tex"):
-        shutil.copy(root / "figures" / name, out)
     shutil.copy(ref / "summary.csv", out)
-    py("figures/draw.py")
-    py("figures/plot.py")
-    py("figures/make.py", *map(str, range(1, 8)))
+    plot()
+    for name in ("Figure_1.tex", "Figure_S5.tex"):
+        shutil.copy(root / "figures" / name, out / "paper")
+        subprocess.run(["pdflatex", "-halt-on-error", "-interaction=nonstopmode", name],
+                       cwd=out / "paper", env=env, check=True)
 elif task == "quick":
-    shutil.copy(root / "examples/config.csv", out)
     py("examples/example.py")
-    py("examples/synthetic_traffic.py")
 elif task == "test":
     shutil.copy(root / "tests/cases.txt", out)
     py("tests/test.py")
+    py("tests/spikes.py")
 elif task == "gfpop":
     py("src/samples.py")
     run("Rscript", src / "match.R")
@@ -90,5 +93,7 @@ else:
             check_dtype=False,
         )
         print("Verified", p.name, flush=True)
-    py("src/plot.py")
+    py("analysis/paper.py")
+    py("analysis/records.py")
+    plot()
 print("Completed", task, "in", out)
